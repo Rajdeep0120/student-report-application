@@ -1,0 +1,12 @@
+<div class="container">
+    <div class="header">
+        <div class="brand">{{title}}</div>
+        <div class="controls">
+            <a routerLink="/students" class="btn-color-w btn">Students</a>
+            <a routerLink="/reports" class="btn-color-b btn ghost">Reports</a>
+            <a *ngIf="!isLoggedIn" routerLink="/login" class="btn-color-b btn ghost">Login</a>
+            <a *ngIf="isLoggedIn" (click)="logout()" class="btn-color-b btn ghost">LogOut</a>
+        </div>
+    </div>
+    <router-outlet></router-outlet>
+</div>

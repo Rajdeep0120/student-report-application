@@ -1,0 +1,27 @@
+<div class="add-edit-student-container">
+    <div class="title">
+        <span class="title-text">{{data.mode === 'Edit' ? 'Edit Student' : 'Add Students'}}</span>
+    </div>
+    
+      <form [formGroup]="form">
+        <div formArrayName="students">
+          <div *ngFor="let s of students.controls; let i=index" [formGroupName]="i">
+            <div class="form-row">
+                <input class="input" placeholder="First Name" formControlName="firstName" />
+                <input class="input" placeholder="Last Name" formControlName="lastName" />
+            </div>
+            <div class="form-row">
+                <input class="input" placeholder="Roll No" formControlName="rollNo" />
+                 <select class="input" formControlName="classId">
+                    <option value="" disabled selected>Select Class</option>
+                    <option *ngFor="let cls of classList" [value]="cls.id">{{cls.name}}</option>
+                </select>
+            </div>
+          </div>
+        </div>
+        <div class="btns">
+            <button *ngIf="mode === 'Add'" class="btn ghost" type="button" (click)="addMore()">Add More</button>
+            <button class="btn" type="button" (click)="save()">Save</button>
+        </div>
+      </form>
+</div>

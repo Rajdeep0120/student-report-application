@@ -1,0 +1,19 @@
+<div class="attendance-container">
+    <div class="title">
+        <span class="title-text">Mark Attendance</span>
+    </div>
+      <form [formGroup]="form">
+        <div class="form-row">
+          <label>
+            <input type="radio" formControlName="status" [value]="true" /> Present
+          </label>
+          <label>
+            <input type="radio" formControlName="status" [value]="false" /> Absent
+          </label>
+        </div>
+        <div class="form-row">
+          <input class="input" type="date" formControlName="date" />
+        </div>
+        <button class="btn" type="button" (click)="mark()">Save</button>
+      </form>
+</div>

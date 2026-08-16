@@ -1,0 +1,25 @@
+.error {
+    margin-bottom: 10px;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}   
+
+.login-sub-container {
+    width: 350px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column; 
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-button-row {
+    display: flex;
+    justify-content: center;
+}

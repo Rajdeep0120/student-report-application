@@ -1,0 +1,77 @@
+<div class="report-container">
+    <h4>Student Report Dashboard</h4>
+    <div class="filters">
+        <div class="filter-box">
+            <label>From:</label>
+            <input type="date" [(ngModel)]="from" />
+        </div>
+        <div class="filter-box">
+            <label>To:</label>
+            <input type="date" [(ngModel)]="to" />
+        </div>
+        <div class="filter-box">
+            <label>Name:</label>
+            <input type="text" [(ngModel)]="name" placeholder="Student Name" />
+        </div>
+        <div class="filter-box">
+            <label>Roll No:</label>
+            <input type="text" [(ngModel)]="rollNo" placeholder="Roll No" />
+        </div>
+        <div class="filter-btns-box">
+            <button class="btn" (click)="search()">Search</button>
+            <button class="btn ghost" (click)="reset()">Reset</button>
+        </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <div class="widgets">
+        <div class="card present" (click)="showList(true)">
+            <span class="widget-label">Present Today: </span>
+            <span class="count">{{ presentCount }}</span>
+        </div>
+        <div class="card absent" (click)="showList(false)">
+            <span class="widget-label">Absent Today: </span>
+            <span class="count">{{ absentCount }}</span>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading...</div>
+
+    <div *ngIf="!loading" class="report-results">
+
+        <span class="status-label" *ngIf="statusFilter !== null">{{ statusFilter ? 'Present' : 'Absent' }}
+            Students</span>
+
+        <table class="table" *ngIf="rows.length">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Student Name</th>
+                    <th>Roll No.</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let r of rows">
+                    <td>{{ r.AttendanceDate | date }}</td>
+                    <td>{{ r.FirstName }} {{ r.LastName }}</td>
+                    <td>{{ r.RollNo }}</td>
+                    <td>{{ r.ClassName || '-' }}</td>
+                    <td>{{ r.Status ? 'Present' : 'Absent' }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div *ngIf="!rows.length" class="empty">No results found.</div>
+
+        <div class="pagination">
+            <button class="btn" (click)="prevPage()" [disabled]="page === 1">Previous</button>
+            <span>Page {{ page }}</span>
+            <button class="btn" (click)="nextPage()" [disabled]="page * pageSize >= total">Next</button>
+        </div>
+
+        <button class="btn back" (click)="backToDashboard()">Back to Dashboard</button>
+    </div>
+</div>

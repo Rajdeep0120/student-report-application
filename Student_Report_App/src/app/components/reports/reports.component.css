@@ -1,0 +1,97 @@
+.report-container {
+    padding: 1rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.filter-box {
+    width: 250px;
+}
+
+.filter-box input {
+    width: 70%;
+    margin-left: 5px;
+}
+
+.filter-btns-box {
+    width: 150px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.widgets {
+    display: flex;
+    gap: 1rem;
+}
+
+.card {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+}
+
+.present {
+    background-color: #4caf50;
+}
+
+.absent {
+    background-color: #f44336;
+}
+
+.count,
+.widget-label {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.table th,
+.table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.loading {
+    margin-top: 1rem;
+    color: gray;
+}
+
+.error {
+    color: red;
+    margin-bottom: 0.5rem;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.back {
+    margin-top: 1rem;
+    background: gray;
+}
+
+.status-label {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.report-results {
+    margin-top: 15px;
+}

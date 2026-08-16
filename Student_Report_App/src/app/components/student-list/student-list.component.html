@@ -1,0 +1,30 @@
+  <div class="student-list-container">
+    <h4>Student List</h4>
+    <div class="form-row">
+      <input class="input" placeholder="Search by name or roll" [formControl]="searchCtrl" />
+      <button class="btn" (click)="load()">Search</button>
+      <button class="btn ghost" (click)="openStudentDialog('Add')">Add Student</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading…</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <table class="table" *ngIf="students?.length">
+      <thead>
+        <tr><th>Roll No.</th><th>Name</th><th>Class</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of students">
+          <td>{{s.rollNo}}</td>
+          <td>{{s.firstName}} {{s.lastName}}</td>
+          <td>{{s.className}}</td>
+          <td class="row-actions">
+            <button class="btn ghost" (click)="openStudentDialog(s, 'Edit')">Edit</button>
+            <button class="btn" (click)="openAttendanceDialog(s)">Mark Attendance</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!students?.length && !loading">No students found.</div>
+  </div>

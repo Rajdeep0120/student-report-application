@@ -1,0 +1,13 @@
+<div class="login-container">
+    <div class="login-sub-container">
+        <h4>Login</h4>
+        <div *ngIf="error" class="error">{{error}}</div>
+        <div class="form-row">
+            <input class="input" placeholder="Username" [(ngModel)]="userName" />
+            <input class="input" placeholder="Password" [(ngModel)]="password" type="password" />
+        </div>
+        <div class="form-button-row">
+            <button class="btn" (click)="login()">Login</button>
+        </div>
+    </div>
+</div>
